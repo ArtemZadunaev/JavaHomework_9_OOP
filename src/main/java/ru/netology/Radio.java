@@ -2,13 +2,26 @@ package ru.netology;
 
 public class Radio {
     private int volume;
-    private int numberRadioStation;
+    private int currentRadioStation;
+    private int numberOfRadioStations;
 
-    public int getVolume() {
+    public Radio(int numberOfRadioStations) {
+        this.numberOfRadioStations = numberOfRadioStations ;
+    }
+
+    public Radio() {
+        this.numberOfRadioStations = 10;
+    }
+
+    public int getNumberOfRadioStations() {
+        return numberOfRadioStations;
+    }
+
+    public int getCurrentVolume() {
         return volume;
     }
 
-    public void setVolume(int volume) {
+    public void setCurrentVolume(int volume) {
         if (volume > 100) {
             return;
         }
@@ -19,33 +32,33 @@ public class Radio {
     }
 
     public void increaseVolume() {
-        setVolume(getVolume() + 1);
+        setCurrentVolume(getCurrentVolume() + 1);
     }
 
     public void decreaseVolume() {
-        setVolume(getVolume() - 1);
+        setCurrentVolume(getCurrentVolume() - 1);
     }
 
-    public int getNumberRadioStation() {
-        return numberRadioStation;
+    public int getNumberOfCurrentRadioStation() {
+        return currentRadioStation;
     }
 
-    public void setNumberRadioStation(int numberRadioStation) {
-        if (numberRadioStation > 9) {
-            numberRadioStation = 0;
+    public void setCurrentRadioStation(int currentRadioStation) {
+        if (currentRadioStation > numberOfRadioStations-1) {
+            currentRadioStation = 0;
         }
-        if (numberRadioStation < 0) {
-            numberRadioStation = 9;
+        if (currentRadioStation < 0) {
+            currentRadioStation = numberOfRadioStations-1 ;
         }
-        this.numberRadioStation = numberRadioStation;
+        this.currentRadioStation = currentRadioStation;
     }
 
     public void nextRadioStation() {
-        setNumberRadioStation(getNumberRadioStation() + 1);
+        setCurrentRadioStation(getNumberOfCurrentRadioStation() + 1);
     }
 
     public void previousRadioStation() {
-        setNumberRadioStation(getNumberRadioStation() - 1);
+        setCurrentRadioStation(getNumberOfCurrentRadioStation() - 1);
     }
 }
 

@@ -6,98 +6,95 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class RadioTest {
-
+Radio radio = new Radio(20);
 
     @Test
     void shouldIncreaseVolume() {
-        Radio radio = new Radio();
-        radio.setVolume(50);
+        radio.setCurrentVolume(50);
         int expected = 51;
         radio.increaseVolume();
-        Assertions.assertEquals(expected, radio.getVolume());
+        Assertions.assertEquals(expected, radio.getCurrentVolume());
     }
 
     @Test
     void decreaseVolume() {
-        Radio radio = new Radio();
-        radio.setVolume(50);
+        radio.setCurrentVolume(50);
         int expected = 49;
 
         radio.decreaseVolume();
 
-        Assertions.assertEquals(expected, radio.getVolume());
+        Assertions.assertEquals(expected, radio.getCurrentVolume());
     }
 
     @Test
     void shouldNotIncreaseVolume() {
-        Radio radio = new Radio();
-        radio.setVolume(100);
+        radio.setCurrentVolume(100);
         int expected = 100;
 
         radio.increaseVolume();
 
-        Assertions.assertEquals(expected, radio.getVolume());
+        Assertions.assertEquals(expected, radio.getCurrentVolume());
     }
 
     @Test
     void shouldNotDecreaseVolume() {
-        Radio radio = new Radio();
-        radio.setVolume(0);
+        radio.setCurrentVolume(0);
         int expected = 0;
 
         radio.decreaseVolume();
 
-        Assertions.assertEquals(expected, radio.getVolume());
+        Assertions.assertEquals(expected, radio.getCurrentVolume());
     }
 
     @Test
     void shouldSetNumberRadioStation() {
-        Radio radio = new Radio();
-        radio.setNumberRadioStation(5);
+        radio.setCurrentRadioStation(5);
         int expected = 5;
 
-        Assertions.assertEquals(expected, radio.getNumberRadioStation());
+        Assertions.assertEquals(expected, radio.getNumberOfCurrentRadioStation());
 
     }
 
     @Test
     void shouldNextRadioStation() {
-        Radio radio = new Radio();
-        radio.setNumberRadioStation(5);
+        radio.setCurrentRadioStation(5);
         radio.nextRadioStation();
         int expected = 6;
 
-        Assertions.assertEquals(expected, radio.getNumberRadioStation());
+        Assertions.assertEquals(expected, radio.getNumberOfCurrentRadioStation());
     }
 
     @Test
     void shouldPreviousRadioStation() {
-        Radio radio = new Radio();
-        radio.setNumberRadioStation(5);
+        radio.setCurrentRadioStation(5);
         radio.previousRadioStation();
         int expected = 4;
 
-        Assertions.assertEquals(expected, radio.getNumberRadioStation());
+        Assertions.assertEquals(expected, radio.getNumberOfCurrentRadioStation());
 
     }
 
     @Test
     void shouldNotSetNumberRadioStationUnder() {
-        Radio radio = new Radio();
-        radio.setNumberRadioStation(0);
+        radio.setCurrentRadioStation(0);
         radio.previousRadioStation();
-        int expected = 9;
+        int expected = radio.getNumberOfRadioStations()-1;
 
-        Assertions.assertEquals(expected, radio.getNumberRadioStation());
+        Assertions.assertEquals(expected, radio.getNumberOfCurrentRadioStation());
     }
 
     @Test
     void shouldNotSetNumberRadioStationAbove() {
-        Radio radio = new Radio();
-        radio.setNumberRadioStation(9);
+        radio.setCurrentRadioStation(radio.getNumberOfRadioStations()-1);
         radio.nextRadioStation();
         int expected = 0;
 
-        Assertions.assertEquals(expected, radio.getNumberRadioStation());
+        Assertions.assertEquals(expected, radio.getNumberOfCurrentRadioStation());
+    }
+    @Test
+    void shouldAddWithDefaultConstructor(){
+        Radio radioDefault = new Radio();
+        int expected =10;
+        Assertions.assertEquals(expected,radioDefault.getNumberOfRadioStations());
     }
 }
