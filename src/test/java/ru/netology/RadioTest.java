@@ -78,14 +78,14 @@ Radio radio = new Radio(20);
     void shouldNotSetNumberRadioStationUnder() {
         radio.setCurrentRadioStation(0);
         radio.previousRadioStation();
-        int expected = radio.getNumberOfRadioStations();
+        int expected = radio.getNumberOfRadioStations()-1;
 
         Assertions.assertEquals(expected, radio.getNumberOfCurrentRadioStation());
     }
 
     @Test
     void shouldNotSetNumberRadioStationAbove() {
-        radio.setCurrentRadioStation(radio.getNumberOfRadioStations());
+        radio.setCurrentRadioStation(radio.getNumberOfRadioStations()-1);
         radio.nextRadioStation();
         int expected = 0;
 
@@ -94,7 +94,7 @@ Radio radio = new Radio(20);
     @Test
     void shouldAddWithDefaultConstructor(){
         Radio radioDefault = new Radio();
-        int expected =9;
+        int expected =10;
         Assertions.assertEquals(expected,radioDefault.getNumberOfRadioStations());
     }
 }

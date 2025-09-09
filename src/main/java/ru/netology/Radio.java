@@ -6,11 +6,11 @@ public class Radio {
     private int numberOfRadioStations;
 
     public Radio(int numberOfRadioStations) {
-        this.numberOfRadioStations = numberOfRadioStations - 1;
+        this.numberOfRadioStations = numberOfRadioStations ;
     }
 
     public Radio() {
-        this.numberOfRadioStations = 9;
+        this.numberOfRadioStations = 10;
     }
 
     public int getNumberOfRadioStations() {
@@ -44,11 +44,11 @@ public class Radio {
     }
 
     public void setCurrentRadioStation(int currentRadioStation) {
-        if (currentRadioStation > numberOfRadioStations) {
+        if (currentRadioStation > numberOfRadioStations-1) {
             currentRadioStation = 0;
         }
         if (currentRadioStation < 0) {
-            currentRadioStation = numberOfRadioStations;
+            currentRadioStation = numberOfRadioStations-1 ;
         }
         this.currentRadioStation = currentRadioStation;
     }
