@@ -1,52 +1,51 @@
 package ru.netology;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+
 public class Radio {
     private int volume;
-    private int numberRadioStation;
-
-    public int getVolume() {
-        return volume;
-    }
-
-    public void setVolume(int volume) {
-        if (volume > 100) {
-            return;
-        }
-        if (volume < 0) {
-            return;
-        }
-        this.volume = volume;
-    }
+    private int currentRadioStation;
+    private int numberOfRadioStations = 9;
 
     public void increaseVolume() {
+        if (volume == 100) {
+            return;
+        }
         setVolume(getVolume() + 1);
     }
 
     public void decreaseVolume() {
+        if (volume == 0) {
+            return;
+        }
         setVolume(getVolume() - 1);
     }
 
-    public int getNumberRadioStation() {
-        return numberRadioStation;
-    }
 
-    public void setNumberRadioStation(int numberRadioStation) {
-        if (numberRadioStation > 9) {
-            numberRadioStation = 0;
+    public void setCurrentRadioStation(int currentRadioStation) {
+        if (currentRadioStation > numberOfRadioStations) {
+            currentRadioStation = 0;
         }
-        if (numberRadioStation < 0) {
-            numberRadioStation = 9;
+        if (currentRadioStation < 0) {
+            currentRadioStation = numberOfRadioStations;
         }
-        this.numberRadioStation = numberRadioStation;
+        this.currentRadioStation = currentRadioStation;
     }
 
     public void nextRadioStation() {
-        setNumberRadioStation(getNumberRadioStation() + 1);
+        setCurrentRadioStation(getCurrentRadioStation() + 1);
     }
 
     public void previousRadioStation() {
-        setNumberRadioStation(getNumberRadioStation() - 1);
+        setCurrentRadioStation(getCurrentRadioStation() - 1);
     }
 }
+
 
 
