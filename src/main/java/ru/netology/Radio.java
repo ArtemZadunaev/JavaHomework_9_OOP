@@ -7,19 +7,21 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+
 public class Radio {
     private int volume;
     private int currentRadioStation;
-    private int numberOfRadioStations =9;
+    private int numberOfRadioStations = 9;
+
     public void increaseVolume() {
-        if (volume==100){
+        if (volume == 100) {
             return;
         }
-       setVolume(getVolume() + 1);
+        setVolume(getVolume() + 1);
     }
 
     public void decreaseVolume() {
-        if (volume==0){
+        if (volume == 0) {
             return;
         }
         setVolume(getVolume() - 1);
@@ -27,8 +29,8 @@ public class Radio {
 
 
     public void setCurrentRadioStation(int currentRadioStation) {
-       if (currentRadioStation > numberOfRadioStations) {
-           currentRadioStation = 0;
+        if (currentRadioStation > numberOfRadioStations) {
+            currentRadioStation = 0;
         }
         if (currentRadioStation < 0) {
             currentRadioStation = numberOfRadioStations;

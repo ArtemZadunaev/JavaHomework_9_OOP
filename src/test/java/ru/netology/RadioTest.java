@@ -6,13 +6,14 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class RadioTest {
-Radio radio = new Radio(5,10,20);
+    Radio radio = new Radio(5, 10, 20);
 
     @Test
     void shouldIncreaseVolume() {
         radio.setVolume(50);
         int expected = 51;
         radio.increaseVolume();
+
         Assertions.assertEquals(expected, radio.getVolume());
     }
 
@@ -91,10 +92,11 @@ Radio radio = new Radio(5,10,20);
 
         Assertions.assertEquals(expected, radio.getCurrentRadioStation());
     }
+
     @Test
-    void shouldAddWithDefaultConstructor(){
+    void shouldAddWithDefaultConstructor() {
         Radio radioDefault = new Radio();
-        int expected =9;
-        Assertions.assertEquals(expected,radioDefault.getNumberOfRadioStations());
+        int expected = 9;
+        Assertions.assertEquals(expected, radioDefault.getNumberOfRadioStations());
     }
 }
