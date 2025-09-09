@@ -1,51 +1,34 @@
 package ru.netology;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class Radio {
     private int volume;
     private int currentRadioStation;
-    private int numberOfRadioStations;
-
-    public Radio(int numberOfRadioStations) {
-        this.numberOfRadioStations = numberOfRadioStations - 1;
-    }
-
-    public Radio() {
-        this.numberOfRadioStations = 9;
-    }
-
-    public int getNumberOfRadioStations() {
-        return numberOfRadioStations;
-    }
-
-    public int getCurrentVolume() {
-        return volume;
-    }
-
-    public void setCurrentVolume(int volume) {
-        if (volume > 100) {
-            return;
-        }
-        if (volume < 0) {
-            return;
-        }
-        this.volume = volume;
-    }
-
+    private int numberOfRadioStations =9;
     public void increaseVolume() {
-        setCurrentVolume(getCurrentVolume() + 1);
+        if (volume==100){
+            return;
+        }
+       setVolume(getVolume() + 1);
     }
 
     public void decreaseVolume() {
-        setCurrentVolume(getCurrentVolume() - 1);
+        if (volume==0){
+            return;
+        }
+        setVolume(getVolume() - 1);
     }
 
-    public int getNumberOfCurrentRadioStation() {
-        return currentRadioStation;
-    }
 
     public void setCurrentRadioStation(int currentRadioStation) {
-        if (currentRadioStation > numberOfRadioStations) {
-            currentRadioStation = 0;
+       if (currentRadioStation > numberOfRadioStations) {
+           currentRadioStation = 0;
         }
         if (currentRadioStation < 0) {
             currentRadioStation = numberOfRadioStations;
@@ -54,12 +37,13 @@ public class Radio {
     }
 
     public void nextRadioStation() {
-        setCurrentRadioStation(getNumberOfCurrentRadioStation() + 1);
+        setCurrentRadioStation(getCurrentRadioStation() + 1);
     }
 
     public void previousRadioStation() {
-        setCurrentRadioStation(getNumberOfCurrentRadioStation() - 1);
+        setCurrentRadioStation(getCurrentRadioStation() - 1);
     }
 }
+
 
 
